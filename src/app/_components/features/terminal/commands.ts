@@ -1,21 +1,6 @@
-import { experiences } from "~/lib/data/experience";
+import { experiences, formatExperienceDate } from "~/lib/data/experience";
 import { fallbackProjects } from "~/lib/data/fallback-projects";
-
-const skills = [
-	"Next.js",
-	"React",
-	"TypeScript",
-	"Tailwind CSS",
-	".NET",
-	"Golang",
-	"Node.js",
-	"SQL",
-	"MongoDB",
-	"Drizzle ORM",
-	"Docker",
-	"CI/CD",
-	"Git",
-];
+import { getNodesByCategory, techCategories } from "~/lib/data/tech-stack";
 
 export function processCommand(input: string): string[] {
 	const command = input.trim().toLowerCase();
@@ -50,25 +35,33 @@ export function processCommand(input: string): string[] {
 	if (command === "whoami") {
 		return [
 			"Sachin Sapkota",
-			"Full-Stack Developer | Next.js, TypeScript & Golang",
-			"Building scalable web apps from Ontario, Canada",
+			"Full Stack Developer | React, Next.js, TypeScript, Node.js & Go",
+			"5+ years building products across telematics, fintech & e-commerce",
+			"Based in Brampton, Ontario, Canada",
 		];
 	}
 
 	// Skills command
 	if (command === "skills") {
-		return ["Technical Skills:", "", ...skills.map((skill) => `  • ${skill}`)];
+		const lines: string[] = ["Technical Skills:", ""];
+		for (const category of techCategories) {
+			lines.push(`  ${category}:`);
+			for (const node of getNodesByCategory(category)) {
+				lines.push(`    • ${node.name}`);
+			}
+			lines.push("");
+		}
+		return lines;
 	}
 
 	// Experience command
 	if (command === "experience") {
 		const lines: string[] = ["Work Experience:", ""];
 		experiences.forEach((exp) => {
-			const endDate = exp.endDate ?? "Present";
 			lines.push(
 				`${exp.title} at ${exp.company}`,
 				`  Location: ${exp.location}`,
-				`  Period: ${exp.startDate} - ${endDate}`,
+				`  Period: ${formatExperienceDate(exp.startDate)} - ${formatExperienceDate(exp.endDate)}`,
 				`  Technologies: ${exp.technologies.join(", ")}`,
 				"",
 			);
@@ -98,8 +91,8 @@ export function processCommand(input: string): string[] {
 			"",
 			"  Email: sachinsapkota4@gmail.com",
 			"  GitHub: github.com/sachins602",
-			"  LinkedIn: linkedin.com/in/sachin-sapkota",
-			"  Location: Ontario, Canada",
+			"  LinkedIn: linkedin.com/in/sachin-s475",
+			"  Location: Brampton, ON, Canada",
 		];
 	}
 
@@ -108,7 +101,7 @@ export function processCommand(input: string): string[] {
 		return [
 			"🎉 You're hired! (In my dreams)",
 			"",
-			"Actually, I'm open to opportunities!",
+			"Actually, I'm always happy to connect about interesting problems!",
 			"Feel free to reach out via the contact form.",
 			"",
 			"Let's build something amazing together! 🚀",
@@ -148,18 +141,24 @@ export function processCommand(input: string): string[] {
 		return [
 			"README.md",
 			"",
-			"# Sachin Sapkota - Full-Stack Developer",
+			"# Sachin Sapkota - Full Stack Developer",
 			"",
 			"## About",
-			"Passionate Full-Stack Developer specializing in Next.js, React,",
-			"TypeScript, and Golang. Based in Ontario, Canada.",
+			"Full Stack Developer with 5+ years of experience building web",
+			"products in React, Next.js and TypeScript, backed by Node.js,",
+			"NestJS and Golang services across telematics, fintech and",
+			"e-commerce. Based in Brampton, Ontario.",
 			"",
 			"## Skills",
-			"Expert in modern web technologies, cloud integrations, and",
-			"DevOps practices. Always learning, always building.",
+			"Languages, Frontend, Backend & APIs, AI & LLM, Databases & Caching,",
+			"Cloud & DevOps, and Testing & Observability.",
+			"",
+			"## Currently",
+			"Building LLM-powered analytics features with Gemini on Vertex AI.",
 			"",
 			"## Contact",
-			"Open to remote opportunities and exciting projects!",
+			"sachinsapkota4@gmail.com | linkedin.com/in/sachin-s475",
+			"github.com/sachins602",
 			"",
 			"---",
 			"Let's connect and build something great! 🚀",

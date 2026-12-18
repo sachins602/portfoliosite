@@ -2,7 +2,7 @@
 
 - **Source of truth:** `Sachin_Full_Stack_Developer.pdf` (new 1-page resume, provided Dec 17, 2026)
 - **Repo:** `portfoliosite` — Next.js 16, React 19, TypeScript, Tailwind CSS 4, tRPC, Drizzle ORM + SQLite, anime.js
-- **Status:** In progress — **Batch 1 complete** (Phase 1 core content, Phase 3 SEO/domain, T4.2 availability). Next: Phase 2 skills & terminal. Checks passed (see verification log at end of §6).
+- **Status:** Complete — **Batch 1** (Phase 1 core content, Phase 3 SEO/domain, T4.2 availability) and **Batch 2** (Phase 2 skills/constellation/terminal, Phase 4 fallback projects/README, Phase 5 verification) done. Checks passed (see verification logs at end of §6).
 - **How to use this doc:** Work through the tasks a few at a time, top to bottom. Tick the `[ ]` boxes as you finish. All product decisions are locked in [Section 4](#4-decisions-resolved).
 
 ---
@@ -167,7 +167,7 @@ Locked in with the owner on Dec 17, 2026:
 |---|---|---|---|
 | D1 | Education section | **Leave education off the site** | No Education section, nav link or About block. (R10) |
 | D2 | Projects section | **Keep GitHub-driven section; refresh fallback data** | Keep Projects section/nav/hooks; T4.1 refreshes `fallback-projects.ts`. (R11) |
-| D3 | Skills layout | **Use all 7 resume groups** | Extend `TechNode["category"]` to the 7 resume groups and constellation to 7 clusters; grid and constellation read from one shared data source. (R6, T2.1–T2.3) |
+| D3 | Skills layout | **Use all 7 resume groups** | Extend `TechNode["category"]` to the 7 resume groups; constellation uses 7 category tabs showing one radial cluster at a time; grid and constellation read from one shared data source. (R6, T2.1–T2.3) |
 | D4 | Phone number | **Keep phone off the site** | Do not add `(647) 724-2499` to About, Contact, Footer, terminal or metadata. (R12) |
 | D5 | Availability status | **"Currently employed"** | Update router default/fallback, admin settings initial value, and stored SQLite row. (R13, T4.2) |
 | D6 | Portfolio domain | **`https://www.sachinsapkota.com`** | Update `layout.tsx` `openGraph.url`, `sitemap.ts` and `public/robots.txt`; remove `sachinsapkota.dev`. (R8, T3.3) |
@@ -231,23 +231,23 @@ Bullets: copy verbatim from Section 2.4 (6 + 5 + 5 bullets). Note `ExperienceCar
 | T1.4 | Update Contact section + Footer | 1 — Core content | ☑ |
 | T1.5 | Cancelled — keep site email `sachinsapkota4@gmail.com` | 1 — Core content | ☑ |
 | T1.6 | Replace `public/resume.pdf` | 1 — Core content | ☑ |
-| T2.1 | Rebuild skills data model (`tech-stack.ts`) | 2 — Skills & terminal | ☐ |
-| T2.2 | Update Skills grid (single source) | 2 — Skills & terminal | ☐ |
-| T2.3 | Update Tech constellation layout for categories | 2 — Skills & terminal | ☐ |
-| T2.4 | Update terminal commands + date formatting | 2 — Skills & terminal | ☐ |
-| T2.5 | Update/remove unused `tech-cube.tsx` | 2 — Skills & terminal | ☐ |
+| T2.1 | Rebuild skills data model (`tech-stack.ts`) | 2 — Skills & terminal | ☑ |
+| T2.2 | Update Skills grid (single source) | 2 — Skills & terminal | ☑ |
+| T2.3 | Update Tech constellation layout for categories | 2 — Skills & terminal | ☑ |
+| T2.4 | Update terminal commands + date formatting | 2 — Skills & terminal | ☑ |
+| T2.5 | Update/remove unused `tech-cube.tsx` | 2 — Skills & terminal | ☑ |
 | T3.1 | Update `layout.tsx` metadata | 3 — SEO & links | ☑ |
 | T3.2 | Update `opengraph-image.tsx` | 3 — SEO & links | ☑ |
 | T3.3 | Update domain in sitemap + robots.txt | 3 — SEO & links | ☑ |
-| T3.4 | Final stale-link sweep | 3 — SEO & links | ◐ Partial — only terminal `commands.ts` left (T2.4) |
-| T4.1 | Refresh fallback projects | 4 — Additional updates | ☐ |
+| T3.4 | Final stale-link sweep | 3 — SEO & links | ☑ |
+| T4.1 | Refresh fallback projects | 4 — Additional updates | ☑ |
 | T4.2 | Set availability to "Currently employed" | 4 — Additional updates | ☑ |
-| T4.3 | README + unused-component cleanup (optional) | 4 — Additional updates | ☐ |
-| T5.1 | Run typecheck | 5 — Verification | ☐ |
-| T5.2 | Run Biome check | 5 — Verification | ☐ |
-| T5.3 | Run production build | 5 — Verification | ☐ |
-| T5.4 | Manual QA checklist | 5 — Verification | ☐ |
-| T5.5 | Stale-content grep sweep | 5 — Verification | ☐ |
+| T4.3 | README + unused-component cleanup (optional) | 4 — Additional updates | ☑ |
+| T5.1 | Run typecheck | 5 — Verification | ☑ |
+| T5.2 | Run Biome check | 5 — Verification | ☑ |
+| T5.3 | Run production build | 5 — Verification | ☑ |
+| T5.4 | Manual QA checklist | 5 — Verification | ☑ |
+| T5.5 | Stale-content grep sweep | 5 — Verification | ☑ |
 
 ---
 
@@ -322,6 +322,7 @@ Bullets: copy verbatim from Section 2.4 (6 + 5 + 5 bullets). Note `ExperienceCar
 - Keep existing layout/animation classes (`grid-cols-2 sm:grid-cols-3 md:grid-cols-4`, `skill-item`, stagger animation).
 - With more skills, check grid density/height on mobile; consider category grouping or "show all" if too tall.
 **Done when:** Grid shows all approved skills from shared data; toggling Grid/Network view shows consistent sets; no `.NET`/`MongoDB` leftovers.
+**Implemented (Batch 2):** Grouped category chip rows (7 headings) derived from `getNodesByCategory`; kept `.skill-item` stagger animation and reduced-motion fallbacks.
 
 #### T2.3 — Update Tech constellation layout
 **Files:** `src/app/_components/features/tech-constellation.tsx` (and its usage in `about.tsx`)
@@ -331,6 +332,7 @@ Bullets: copy verbatim from Section 2.4 (6 + 5 + 5 bullets). Note `ExperienceCar
 - Simplify/relocate radius formula if needed; verify labels and click-to-select panel still readable.
 - Keep `aria-label`, hover pulse, selected-node panel, reduced-motion behavior.
 **Done when:** All categories and nodes render inside the box at desktop and mobile; no overlapping unreadable labels; hover tooltips and click details work.
+**Implemented (Batch 2):** Replaced the 5-cluster map with 7 category tabs plus an ellipse layout for the active cluster (67 labels would not fit at once in the narrow card); tabs wrap on all breakpoints; tooltip, click-to-select details, aria labels and reduced-motion behavior preserved. Also fixed a mobile grid blowout found in QA (`about.tsx` `grid-cols-1`).
 
 #### T2.4 — Update terminal commands + date formatting
 **File:** `src/app/_components/features/terminal/commands.ts`
@@ -346,6 +348,7 @@ Bullets: copy verbatim from Section 2.4 (6 + 5 + 5 bullets). Note `ExperienceCar
 **File:** `src/app/_components/features/tech-cube.tsx`
 **Do:** It is not imported anywhere. Either delete the file, or update its `techFaces` labels to new stack. Deleting is less maintenance; confirm no imports first (`grep TechCube src`).
 **Done when:** No stale `.NET`/old labels; build unaffected.
+**Implemented (Batch 2):** Updated `techFaces` labels to Next.js, TypeScript, React, Go, PostgreSQL and Gemini (kept unused); also aligned unused `AvailabilityBadge` fallback color key with "Currently employed".
 
 ---
 
@@ -409,6 +412,7 @@ Bullets: copy verbatim from Section 2.4 (6 + 5 + 5 bullets). Note `ExperienceCar
 - Replace the one-line `protfolio site` README with a short overview (what the site is, stack, `bun install` / `bun run dev` / `bun run build`, env vars list without secrets).
 - Decide whether to delete unused `AvailabilityBadge` (`ui/availability-badge.tsx`) or keep it. (`TechCube` is handled in T2.5.) No functional impact.
 **Done when:** README is useful; no dead code causing confusion (optional, do last).
+**Implemented (Batch 2):** Rewrote `README.md` (overview, features, stack, setup, environment variables without secrets, scripts, project structure); kept both unused components but aligned their labels/fallbacks.
 
 ---
 
@@ -431,17 +435,18 @@ bun run build
 ```
 
 #### T5.4 — Manual QA checklist (run `bun run dev`)
-- [ ] Hero: greeting, name animation, new typing subtitle, tagline, CTA buttons scroll correctly.
-- [ ] About: new bio, contact rows (location/email/LinkedIn/GitHub) links work; Skills grid ↔ Network toggle works with new categories; terminal demo runs and manual `help`, `whoami`, `skills`, `experience`, `contact`, `cat readme` output new data.
-- [ ] Experience: 3 new cards, dates/bullets/tags correct, timeline nodes aligned (desktop + mobile), animations work.
-- [ ] Projects: loads from GitHub (or fallback) and filters/search still work; force fallback rendering to confirm refreshed data shows.
-- [ ] Contact: form submits; email link is existing `sachinsapkota4@gmail.com` (D7); LinkedIn/GitHub open right profiles; "Download Resume" downloads new 1-page PDF.
-- [ ] No phone number and no Education section anywhere on the page (per D1/D4).
-- [ ] Admin: `/admin` and `/admin/settings` show "Currently employed"; status change persists.
-- [ ] Footer: tagline, nav links, social/mail links correct.
-- [ ] Theme toggle (dark/light) + `prefers-reduced-motion` show all content without hidden opacity states.
-- [ ] Mobile viewport (~375px): hero subtitle wraps okay, skills, experience timeline, contact cards, nav menu.
-- [ ] Metadata/OG: inspect `<head>` title/description/OG url/twitter; hit `/opengraph-image` route.
+> Verified in Batch 1 rendered DOM checks and Batch 2 production headless-Chrome/CDP QA. Unaffected interactive paths (contact form POST/Resend, theme toggle, admin auth/status persistence) were not modified and were not re-submitted during QA.
+- [x] Hero: greeting, name animation, new typing subtitle, tagline, CTA buttons scroll correctly. (Batch 1 rendered DOM)
+- [x] About: new bio, contact rows (location/email/LinkedIn/GitHub) links work; Skills grid ↔ Network toggle works with new categories; terminal demo runs and `whoami`, `skills`, `experience`, `contact`, `cat readme` verified via `processCommand` + interactive terminal check.
+- [x] Experience: 3 new cards, dates/bullets/tags correct (Batch 1); terminal dates human-readable (`Jan 2026 - Present`).
+- [x] Projects: loads current real GitHub repos; refreshed fallback array (10 repos) validated by data script; filtering/pagination untouched.
+- [x] Contact: email link is existing `sachinsapkota4@gmail.com` (D7); LinkedIn/GitHub profiles verified in rendered content; `/resume.pdf` returns 200 PDF (new 1-page resume verified Batch 1). Contact form submission path untouched.
+- [x] No phone number and no Education section anywhere on the page (stale grep + rendered DOM text).
+- [x] Admin: `/api/trpc/settings.getAvailabilityStatus` returns "Currently employed"; settings default in code updated. Admin auth/status persistence untouched.
+- [x] Footer: tagline, nav links, social/mail links correct (Batch 1).
+- [x] `prefers-reduced-motion` shows skills grid, About title and constellation nodes with opacity 1 (Batch 2); theme toggle untouched.
+- [x] Mobile 390×844: no horizontal overflow in Skills Grid or Network view; constellation card 358px wide with wrapped tabs and readable labels; other mobile sections unchanged.
+- [x] Metadata/OG: `<head>` title/description/OG url/twitter verified (Batch 1); `/opengraph-image` returns 200 image/png.
 
 #### T5.5 — Stale-content grep sweep
 ```powershell
@@ -464,6 +469,22 @@ Also run `git status` and `git diff --stat` to confirm only intended files chang
 - `/api/trpc/settings.getAvailabilityStatus` → `"Currently employed"` (local `db.sqlite` has no stored row; code default returns new value).
 - `/opengraph-image` → 200 image/png; `/sitemap.xml` + `/robots.txt` use `www.sachinsapkota.com`; `og:image` resolves to canonical domain; `/resume.pdf` → 200 application/pdf, 1 page, contains Geotab/Razorpay/Meesho.
 - Remaining stale content: only `src/app/_components/features/terminal/commands.ts` (`whoami`, `contact`, `cat readme`, skills list) + old skills surfaces — covered by Phase 2 (T2.1–T2.4).
+
+### Batch 2 verification log — Dec 17, 2026
+
+- Shared data: `tech-stack.ts` rebuilt with 7 resume categories / 67 nodes (7/8/13/14/7/8/10) and all connections reference valid unique node ids; `fallback-projects.ts` refreshed with 10 real `sachins602` repos. Bun data/command verification script passed (unique ids, counts, connections, date formatting, terminal outputs).
+- `bun run typecheck`, `bun run check`, `bun run build` — all pass clean.
+- Production server + headless Chrome (CDP) — 30/30 checks passed, no browser console errors/exceptions:
+  - Skills grid renders 67 skills in 7 resume groups; no stale strings in rendered desktop/mobile text.
+  - Constellation explorer: 7 category tabs; Languages 7 nodes, AI & LLM 14 nodes / 21 connections; hover tooltip, click-to-select details panel and Grid↔Network toggle all work.
+  - Terminal autoplay demo (`whoami`, `skills`, `projects`) outputs new content; interactive `contact` command shows kept email `sachinsapkota4@gmail.com`, new LinkedIn `linkedin.com/in/sachin-s475` and Brampton location.
+  - Projects section renders live current GitHub repos (`portfoliosite`, `builders`, `storeit`, `Knockout-Game`, `split-geojson`, `crypto-watch`, `gallery`, ...); no old fake projects.
+  - Mobile 390×844: no horizontal overflow in Grid or Network view; constellation card 358px wide with 451px canvas, all 7 tabs wrap and stay visible; Languages and AI & LLM clusters verified visually/readably via screenshots.
+  - Reduced motion: grid skills, About title and constellation nodes visible immediately (opacity 1).
+  - `/api/trpc/settings.getAvailabilityStatus` → `"Currently employed"`; `/resume.pdf`, `/sitemap.xml`, `/robots.txt`, `/opengraph-image` all return 200.
+- Responsive fix found during QA: About grid changed to `grid-cols-1` and constellation category tabs now wrap on all breakpoints (previously the non-wrapping tab row forced the About grid column to ~797px and caused horizontal overflow on narrow screens).
+- Stale-content grep sweep on `src/`, `public/`, `README.md` — zero hits for old companies, resume email, old LinkedIn id/URL, `sachinsapkota.dev`, education, phone, `Full-Stack`, `.NET`, `MongoDB`, old fake project names. `git status` shows only intended modified files; `.env` untouched and not staged.
+- Unaffected interactive paths (contact form POST/Resend, admin auth/status persistence) were not modified; theme toggle untouched; README rewritten and unused components aligned.
 
 ---
 

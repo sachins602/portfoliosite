@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { easing, prefersReducedMotion, stagger, timing } from "~/lib/animations";
 import anime from "~/lib/anime";
-import type { Experience } from "~/lib/data/experience";
+import { type Experience, formatExperienceDate } from "~/lib/data/experience";
 
 interface ExperienceCardProps {
 	experience: Experience;
@@ -79,18 +79,6 @@ export function ExperienceCard({ experience, index }: ExperienceCardProps) {
 		};
 	}, [index]);
 
-	const formatDate = (date: string | null) => {
-		if (!date) return "Present";
-		const parts = date.split("-");
-		const year = parts[0];
-		const month = parts[1];
-		if (!year || !month) return "Present";
-		const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-		const monthIndex = parseInt(month, 10) - 1;
-		if (monthIndex < 0 || monthIndex >= monthNames.length) return "Present";
-		return `${monthNames[monthIndex]} ${year}`;
-	};
-
 	return (
 		<div
 			className="rounded-lg border border-(--border) bg-(--bg-secondary) p-6 shadow-sm transition-all duration-300 hover:border-(--accent) hover:shadow-md"
@@ -104,7 +92,7 @@ export function ExperienceCard({ experience, index }: ExperienceCardProps) {
 					<p className="text-(--text-secondary) text-sm">{experience.location}</p>
 				</div>
 				<div className="whitespace-nowrap text-(--text-secondary) text-sm">
-					{formatDate(experience.startDate)} - {formatDate(experience.endDate)}
+					{formatExperienceDate(experience.startDate)} - {formatExperienceDate(experience.endDate)}
 				</div>
 			</div>
 

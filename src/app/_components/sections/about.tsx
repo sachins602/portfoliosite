@@ -92,7 +92,7 @@ export function About() {
 				<GhostText offsetDistance={6}>About Me</GhostText>
 			</h2>
 
-			<div className="section-content grid gap-12 md:grid-cols-2">
+			<div className="section-content grid grid-cols-1 gap-12 md:grid-cols-2">
 				{/* Bio */}
 				<div>
 					<div className="space-y-4 text-(--text-secondary)">

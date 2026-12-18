@@ -1,30 +1,9 @@
 "use client";
 
-import { Box, Cloud, Code, Database, Globe, Server, Type, Wrench } from "lucide-react";
 import { useScrollTrigger } from "~/hooks/use-anime";
 import { easing, prefersReducedMotion, timing } from "~/lib/animations";
 import anime from "~/lib/anime";
-
-const skills = [
-	// Frontend
-	{ name: "Next.js", category: "Frontend", icon: Globe },
-	{ name: "React", category: "Frontend", icon: Code },
-	{ name: "TypeScript", category: "Frontend", icon: Type },
-	{ name: "Tailwind CSS", category: "Frontend", icon: Code },
-	// Backend
-	{ name: "Golang", category: "Backend", icon: Server },
-	{ name: "Node.js", category: "Backend", icon: Server },
-	{ name: ".NET", category: "Backend", icon: Server },
-	// Database
-	{ name: "SQL", category: "Database", icon: Database },
-	{ name: "MongoDB", category: "Database", icon: Database },
-	{ name: "Drizzle ORM", category: "Database", icon: Database },
-	// DevOps
-	{ name: "Docker", category: "DevOps", icon: Box },
-	{ name: "CI/CD", category: "DevOps", icon: Cloud },
-	// Tools
-	{ name: "Git", category: "Tools", icon: Wrench },
-];
+import { getNodesByCategory, techCategories } from "~/lib/data/tech-stack";
 
 export function SkillsGrid() {
 	const containerRef = useScrollTrigger<HTMLDivElement>((element) => {
@@ -37,29 +16,37 @@ export function SkillsGrid() {
 		anime({
 			targets: items,
 			opacity: [0, 1],
-			translateY: [30, 0],
-			scale: [0.8, 1],
-			delay: anime.stagger(50),
+			translateY: [20, 0],
+			scale: [0.9, 1],
+			delay: anime.stagger(20),
 			duration: timing.normal,
 			easing: easing.elasticOut,
 		});
 	});
 
 	return (
-		<div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4" ref={containerRef}>
-			{skills.map((skill) => {
-				const Icon = skill.icon;
+		<div className="space-y-5" ref={containerRef}>
+			{techCategories.map((category) => {
+				const skills = getNodesByCategory(category);
 				return (
-					<div
-						className="skill-item group cursor-pointer rounded-lg border border-(--border) bg-(--bg-secondary) p-4 transition-colors hover:border-(--accent)"
-						key={skill.name}
-						style={{
-							opacity: prefersReducedMotion() ? 1 : 0,
-						}}
-					>
-						<div className="flex flex-col items-center gap-2">
-							<Icon className="h-6 w-6 text-(--accent) transition-transform group-hover:scale-110" />
-							<span className="text-center font-medium text-sm">{skill.name}</span>
+					<div key={category}>
+						<h4 className="mb-2 font-semibold text-(--text-secondary) text-xs uppercase tracking-wider">{category}</h4>
+						<div className="flex flex-wrap gap-2">
+							{skills.map((skill) => {
+								const Icon = skill.icon;
+								return (
+									<div
+										className="skill-item group inline-flex cursor-default items-center gap-1.5 rounded-lg border border-(--border) bg-(--bg-secondary) px-3 py-2 font-medium text-sm transition-colors hover:border-(--accent)"
+										key={skill.id}
+										style={{
+											opacity: prefersReducedMotion() ? 1 : 0,
+										}}
+									>
+										<Icon className="h-4 w-4 shrink-0 text-(--accent) transition-transform group-hover:scale-110" />
+										<span>{skill.name}</span>
+									</div>
+								);
+							})}
 						</div>
 					</div>
 				);

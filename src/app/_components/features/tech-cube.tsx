@@ -1,6 +1,6 @@
 "use client";
 
-import { Code, Database, Globe, Server, Type, Wrench } from "lucide-react";
+import { Component, Database, FileCode2, Globe, Sparkles, Terminal } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { easing, prefersReducedMotion } from "~/lib/animations";
 import anime from "~/lib/anime";
@@ -11,11 +11,11 @@ interface TechCubeProps {
 
 const techFaces = [
 	{ icon: Globe, label: "Next.js", color: "text-blue-500" },
-	{ icon: Type, label: "TypeScript", color: "text-blue-600" },
-	{ icon: Code, label: "React", color: "text-cyan-500" },
-	{ icon: Server, label: "Golang", color: "text-cyan-400" },
-	{ icon: Database, label: "SQL", color: "text-green-500" },
-	{ icon: Wrench, label: "Tools", color: "text-orange-500" },
+	{ icon: FileCode2, label: "TypeScript", color: "text-blue-600" },
+	{ icon: Component, label: "React", color: "text-cyan-500" },
+	{ icon: Terminal, label: "Go", color: "text-cyan-400" },
+	{ icon: Database, label: "PostgreSQL", color: "text-green-500" },
+	{ icon: Sparkles, label: "Gemini", color: "text-orange-500" },
 ];
 
 export function TechCube({ size = 150 }: TechCubeProps) {

@@ -46,7 +46,7 @@ export function AvailabilityBadge() {
 			className="flex items-center gap-2 rounded-full border border-(--border) bg-(--bg-secondary) px-4 py-2"
 			ref={badgeRef}
 		>
-			<div className={`h-2 w-2 rounded-full ${statusColors[status] ?? statusColors["Open to opportunities"]}`} />
+			<div className={`h-2 w-2 rounded-full ${statusColors[status] ?? statusColors["Currently employed"]}`} />
 			<span className="font-medium text-(--text-primary) text-sm">{statusLabels[status] ?? status}</span>
 		</div>
 	);

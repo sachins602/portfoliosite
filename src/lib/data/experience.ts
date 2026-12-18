@@ -9,6 +9,19 @@ export interface Experience {
 	technologies: string[];
 }
 
+const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** Formats a `YYYY-MM` date as `Mon YYYY`, with `null` formatted as "Present". */
+export function formatExperienceDate(date: string | null): string {
+	if (!date) return "Present";
+	const [year, month] = date.split("-");
+	if (!year || !month) return "Present";
+	const monthIndex = Number.parseInt(month, 10) - 1;
+	const monthName = MONTH_NAMES[monthIndex];
+	if (!monthName) return "Present";
+	return `${monthName} ${year}`;
+}
+
 export const experiences: Experience[] = [
 	{
 		id: "1",
