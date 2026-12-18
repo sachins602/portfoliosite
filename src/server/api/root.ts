@@ -1,9 +1,6 @@
 import { adminRouter } from "~/server/api/routers/admin";
 import { buildStatsRouter } from "~/server/api/routers/build-stats";
 import { contactRouter } from "~/server/api/routers/contact";
-import { githubActivityRouter } from "~/server/api/routers/github-activity";
-import { githubContributionsRouter } from "~/server/api/routers/github-contributions";
-import { githubStatsRouter } from "~/server/api/routers/github-stats";
 import { projectsRouter } from "~/server/api/routers/projects";
 import { settingsRouter } from "~/server/api/routers/settings";
 import { createCallerFactory, createTRPCRouter } from "~/server/api/trpc";
@@ -16,9 +13,6 @@ import { createCallerFactory, createTRPCRouter } from "~/server/api/trpc";
 export const appRouter = createTRPCRouter({
 	projects: projectsRouter,
 	contact: contactRouter,
-	githubActivity: githubActivityRouter,
-	githubContributions: githubContributionsRouter,
-	githubStats: githubStatsRouter,
 	buildStats: buildStatsRouter,
 	settings: settingsRouter,
 	admin: adminRouter,

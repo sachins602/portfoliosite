@@ -3,7 +3,7 @@
 import { X } from "lucide-react";
 import { easing, prefersReducedMotion, timing } from "~/lib/animations";
 import anime from "~/lib/anime";
-import type { Project } from "~/lib/data/fallback-projects";
+import type { Project } from "~/lib/data/curated-projects";
 
 interface ProjectFilterProps {
 	projects: Project[];

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { easing, prefersReducedMotion, timing } from "~/lib/animations";
 import anime from "~/lib/anime";
-import type { Project } from "~/lib/data/fallback-projects";
+import type { Project } from "~/lib/data/curated-projects";
 import { DistortionImage } from "./distortion-image";
 
 interface ProjectCardProps {
@@ -127,7 +127,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
 	return (
 		<article
-			className="rounded-lg border border-(--border) bg-(--bg-secondary) p-6 shadow-lg transition-all duration-300 hover:border-(--accent) hover:shadow-xl"
+			className="h-full rounded-lg border border-(--border) bg-(--bg-secondary) p-6 shadow-lg transition-all duration-300 hover:border-(--accent) hover:shadow-xl"
 			onMouseEnter={handleMouseEnter}
 			onMouseLeave={handleMouseLeave}
 			onMouseMove={handleMouseMove}
@@ -136,16 +136,17 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 		>
 			{project.image && (
 				<DistortionImage
-					className="relative mb-6 aspect-video overflow-hidden rounded-md border border-(--border)"
+					className="group/image relative mb-6 aspect-video overflow-hidden rounded-lg border border-(--border) bg-(--bg-primary)"
 					intensity={14}
 				>
 					<Image
-						alt={project.name}
-						className="object-cover transition-transform duration-500 hover:scale-110"
+						alt={project.imageAlt}
+						className="object-cover transition-transform duration-700 ease-out group-hover/image:scale-105"
 						fill
 						sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
 						src={project.image}
 					/>
+					<div className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/60 via-transparent to-transparent opacity-80 transition-opacity duration-300 group-hover/image:opacity-50" />
 				</DistortionImage>
 			)}
 			<div className="mb-4 flex items-start justify-between">
@@ -202,7 +203,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 						<span
 							className="rounded border border-(--accent)/30 bg-(--accent)/20 px-2 py-1 text-(--accent) text-xs"
 							key={`topic-${topic}`}
-							style={{ opacity: prefersReducedMotion() ? 1 : 0 }}
 						>
 							{topic}
 						</span>

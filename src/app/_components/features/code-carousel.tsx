@@ -50,20 +50,17 @@ const snippets: CodeSnippet[] = [
   const headers: HeadersInit = {
     Accept: "application/vnd.github.v3+json",
   };
-  
-  if (env.GITHUB_TOKEN) {
-    headers.Authorization = \`token \${env.GITHUB_TOKEN}\`;
-  }
-  
+
   const response = await fetch(
-    "https://api.github.com/users/sachins602/repos",
-    {
-      headers,
-      next: { revalidate: 86400 }
-    }
+    \`https://api.github.com/users/\${env.GITHUB_USERNAME}/repos\`,
+    { headers, next: { revalidate: 86400 } }
   );
-  
-  return response.json();
+  const repos = await response.json();
+
+  return curatedProjects.flatMap((curated) => {
+    const repo = repos.find((r) => r.name.toLowerCase() === curated.slug);
+    return repo ? [{ ...curated, stars: repo.stargazers_count }] : [];
+  });
 }`,
 	},
 	{

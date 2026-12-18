@@ -1,19 +1,20 @@
 "use client";
 
+import { ArrowUpRight, Github } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useScrollTrigger } from "~/hooks/use-anime";
 import { useProjects } from "~/hooks/use-projects";
 import { easing, prefersReducedMotion, timing } from "~/lib/animations";
 import anime from "~/lib/anime";
+import { GITHUB_PROFILE_URL } from "~/lib/data/curated-projects";
 import { ProjectFilter } from "../features/project-filter";
 import { ProjectSearch } from "../features/project-search";
 import { GhostText } from "../ui/ghost-text";
 import { ProjectCard } from "../ui/project-card";
+import { Section } from "../ui/section";
 
 const INITIAL_DISPLAY_COUNT = 12;
 const LOAD_MORE_COUNT = 12;
-
-import { Section } from "../ui/section";
 
 export function Projects() {
 	const [searchQuery, setSearchQuery] = useState("");
@@ -206,6 +207,21 @@ export function Projects() {
 			{!isLoading && !error && (!projects || projects.length === 0) && (
 				<div className="text-center text-(--text-secondary)">
 					<p>No projects found.</p>
+				</div>
+			)}
+
+			{!isLoading && !error && projects && projects.length > 0 && (
+				<div className="mt-10 flex justify-center">
+					<a
+						className="group inline-flex items-center gap-2 rounded-full border border-(--border) bg-(--bg-secondary) px-5 py-2.5 font-medium text-(--text-secondary) text-sm transition-all hover:border-(--accent) hover:text-(--accent)"
+						href={GITHUB_PROFILE_URL}
+						rel="noopener noreferrer"
+						target="_blank"
+					>
+						<Github className="h-4 w-4" />
+						More projects on GitHub
+						<ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+					</a>
 				</div>
 			)}
 		</Section>

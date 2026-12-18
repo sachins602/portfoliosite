@@ -18,7 +18,7 @@ const navLinks = [
 export function Header() {
 	const [activeSection, setActiveSection] = useState("");
 	const [logoClickCount, setLogoClickCount] = useState(0);
-	const logoRef = useRef<SVGPathElement>(null);
+	const logoRef = useRef<HTMLSpanElement>(null);
 	const logoContainerRef = useElasticHover<HTMLAnchorElement>();
 
 	useEffect(() => {
@@ -28,23 +28,16 @@ export function Header() {
 			setLogoClickCount(Number.parseInt(savedCount, 10));
 		}
 
-		// Animate logo on load
+		// Animate logo mark on load
 		if (logoRef.current && !prefersReducedMotion()) {
-			const path = logoRef.current;
-			const pathLength = path.getTotalLength();
-			path.style.strokeDasharray = `${pathLength}`;
-			path.style.strokeDashoffset = `${pathLength}`;
-
 			anime({
-				targets: path,
-				strokeDashoffset: [pathLength, 0],
+				targets: logoRef.current,
+				opacity: [0, 1],
+				scale: [0.6, 1],
+				rotate: [-12, 0],
 				duration: timing.slow,
-				delay: 200,
+				delay: 150,
 				easing: "spring(1, 80, 10, 0)",
-				complete: () => {
-					path.style.strokeDashoffset = "0";
-					path.style.fill = "currentColor";
-				},
 			});
 		}
 
@@ -201,29 +194,41 @@ export function Header() {
 				<div className="flex h-16 items-center justify-between md:h-20">
 					{/* Logo */}
 					<Link
-						className="flex items-center gap-2 font-bold text-xl md:text-2xl"
+						aria-label="Sachin Sapkota — back to top"
+						className="group flex items-center gap-2.5 font-bold text-xl md:text-2xl"
 						href="#"
 						onClick={handleLogoClick}
 						ref={logoContainerRef}
 					>
-						<svg
-							aria-label="Portfolio logo"
-							className="text-(--accent)"
-							height="32"
-							role="img"
-							viewBox="0 0 100 100"
-							width="32"
+						<span
+							className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-linear-to-br from-indigo-500 via-indigo-500 to-violet-600 shadow-[0_0_24px_rgba(129,140,248,0.28)] ring-1 ring-white/20 transition-shadow duration-300 group-hover:shadow-[0_0_30px_rgba(129,140,248,0.45)]"
+							ref={logoRef}
+							style={{ opacity: prefersReducedMotion() ? 1 : 0 }}
 						>
-							<path
-								d="M20,20 L20,80 L80,80 L80,20 Z M30,30 L30,70 L70,70 L70,30 Z"
+							<span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-linear-to-b from-white/25 to-transparent" />
+							<svg
+								aria-hidden="true"
+								className="relative h-5 w-5 text-white"
 								fill="none"
-								ref={logoRef}
-								stroke="currentColor"
-								strokeLinecap="round"
-								strokeLinejoin="round"
-								strokeWidth="3"
-							/>
-						</svg>
+								viewBox="0 0 24 24"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M5 7.25 10.25 12 5 16.75"
+									stroke="currentColor"
+									strokeLinecap="round"
+									strokeLinejoin="round"
+									strokeWidth="2.4"
+								/>
+								<path
+									className="origin-left animate-pulse"
+									d="M13 16.75h6"
+									stroke="currentColor"
+									strokeLinecap="round"
+									strokeWidth="2.4"
+								/>
+							</svg>
+						</span>
 						<span className="hidden sm:inline">Sachin Sapkota</span>
 						<span className="sm:hidden">SS</span>
 					</Link>
