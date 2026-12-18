@@ -134,7 +134,7 @@ export function ContactForm() {
 	};
 
 	return (
-		<form className="space-y-6" onSubmit={handleSubmit} ref={formRef}>
+		<form className="flex flex-1 flex-col gap-6" onSubmit={handleSubmit} ref={formRef}>
 			<div>
 				<label className="mb-2 block font-medium text-(--text-secondary) text-sm" htmlFor="name">
 					Name
@@ -192,21 +192,6 @@ export function ContactForm() {
 				{errors.message && <p className="mt-1 text-red-500 text-sm">{errors.message}</p>}
 			</div>
 
-			<button
-				className="flex w-full items-center justify-center gap-2 rounded-lg bg-(--accent) px-8 py-4 font-semibold text-white transition-colors hover:bg-(--accent-hover) disabled:cursor-not-allowed disabled:opacity-50"
-				disabled={isSubmitting}
-				type="submit"
-			>
-				{isSubmitting ? (
-					<>
-						<Loader2 className="h-5 w-5 animate-spin" />
-						<span>Sending...</span>
-					</>
-				) : (
-					"Send Message"
-				)}
-			</button>
-
 			{submitStatus === "success" && (
 				<div
 					className="flex items-center gap-3 rounded-lg border border-green-500/50 bg-green-500/20 p-4"
@@ -222,12 +207,28 @@ export function ContactForm() {
 				<div
 					className="flex items-center gap-3 rounded-lg border border-red-500/50 bg-red-500/20 p-4"
 					ref={errorRef}
+					role="alert"
 					style={{ opacity: prefersReducedMotion() ? 1 : 0 }}
 				>
 					<XCircle className="h-5 w-5 text-red-500" />
 					<p className="text-red-500">{submitMessage}</p>
 				</div>
 			)}
+
+			<button
+				className="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-(--accent) px-8 py-4 font-semibold text-white transition-colors hover:bg-(--accent-hover) disabled:cursor-not-allowed disabled:opacity-50"
+				disabled={isSubmitting}
+				type="submit"
+			>
+				{isSubmitting ? (
+					<>
+						<Loader2 className="h-5 w-5 animate-spin" />
+						<span>Sending...</span>
+					</>
+				) : (
+					"Send Message"
+				)}
+			</button>
 		</form>
 	);
 }

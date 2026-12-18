@@ -53,12 +53,12 @@ export function Contact() {
 
 			<div className="section-content mx-auto grid max-w-5xl gap-12 md:grid-cols-2">
 				{/* Contact Form */}
-				<div>
+				<div className="flex flex-col">
 					<ContactForm />
 				</div>
 
 				{/* Contact Info & Social */}
-				<div className="space-y-8">
+				<div className="flex h-full flex-col gap-8">
 					<div>
 						<h3 className="mb-4 font-semibold text-2xl">Get in Touch</h3>
 						<p className="mb-6 text-(--text-secondary)">
@@ -110,7 +110,7 @@ export function Contact() {
 					</div>
 
 					<a
-						className="group flex items-center justify-center gap-3 rounded-lg bg-(--accent) px-6 py-4 font-semibold text-white transition-colors hover:bg-(--accent-hover)"
+						className="group mt-auto flex items-center justify-center gap-3 rounded-lg bg-(--accent) px-6 py-4 font-semibold text-white transition-colors hover:bg-(--accent-hover)"
 						download
 						href="/resume.pdf"
 						ref={resumeRef}
