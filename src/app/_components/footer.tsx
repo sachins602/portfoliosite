@@ -41,7 +41,7 @@ export function Footer() {
 					{/* Brand */}
 					<div>
 						<h3 className="mb-4 font-bold text-xl">Sachin Sapkota</h3>
-						<p className="text-(--text-secondary) text-sm">Full-Stack Developer building scalable web applications.</p>
+						<p className="text-(--text-secondary) text-sm">Full Stack Developer building scalable web applications.</p>
 					</div>
 
 					{/* Quick Links */}
@@ -76,7 +76,7 @@ export function Footer() {
 							<a
 								aria-label="LinkedIn"
 								className="rounded-lg p-2 transition-colors hover:bg-(--bg-secondary)"
-								href="https://www.linkedin.com/in/sachin-sapkota-97b467107/"
+								href="https://www.linkedin.com/in/sachin-s475/"
 								rel="noopener noreferrer"
 								target="_blank"
 							>

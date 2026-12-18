@@ -96,7 +96,7 @@ export function Contact() {
 
 						<a
 							className="group flex items-center gap-4 rounded-lg bg-(--bg-primary) p-4 transition-colors hover:bg-(--bg-primary)/80"
-							href="https://www.linkedin.com/in/sachin-sapkota-97b467107/"
+							href="https://www.linkedin.com/in/sachin-s475/"
 							ref={linkedinRef}
 							rel="noopener noreferrer"
 							target="_blank"

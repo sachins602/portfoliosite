@@ -2,7 +2,7 @@
 
 - **Source of truth:** `Sachin_Full_Stack_Developer.pdf` (new 1-page resume, provided Dec 17, 2026)
 - **Repo:** `portfoliosite` — Next.js 16, React 19, TypeScript, Tailwind CSS 4, tRPC, Drizzle ORM + SQLite, anime.js
-- **Status:** Planning only — no code changes made yet
+- **Status:** In progress — **Batch 1 complete** (Phase 1 core content, Phase 3 SEO/domain, T4.2 availability). Next: Phase 2 skills & terminal. Checks passed (see verification log at end of §6).
 - **How to use this doc:** Work through the tasks a few at a time, top to bottom. Tick the `[ ]` boxes as you finish. All product decisions are locked in [Section 4](#4-decisions-resolved).
 
 ---
@@ -48,7 +48,7 @@
 | Title wording | "Full-Stack Developer" (hyphenated) | **Full Stack Developer** |
 | Headline | "Full-Stack Developer \| Next.js, TypeScript, Golang and more" | **Full Stack Developer \| React, Next.js, TypeScript, Node.js & Go** |
 | Location | "Ontario, Canada" / "from Ontario" | **Brampton, ON** |
-| Email | `sachinsapkota4@gmail.com` | **`sachinsapkota457@gmail.com`** |
+| Email | `sachinsapkota4@gmail.com` | **Keep site email `sachinsapkota4@gmail.com`** (owner decision D7 — resume's `sachinsapkota457@gmail.com` is not applied on the site) |
 | LinkedIn | `linkedin.com/in/sachin-sapkota-97b467107/` | **`linkedin.com/in/sachin-s475/`** |
 | GitHub | `github.com/sachins602` | `github.com/sachins602` (same) |
 | Portfolio domain | `https://sachinsapkota.dev` (layout OG url, sitemap, robots.txt) | **`https://www.sachinsapkota.com/`** (matches new resume link — decided) |
@@ -74,8 +74,8 @@ Use the text below verbatim for copy. (Bullets/dashes normalized from PDF encodi
 - **SACHIN SAPKOTA**
 - **Full Stack Developer | React, Next.js, TypeScript, Node.js & Go**
 - Brampton, ON | (647) 724 2499 | sachinsapkota457@gmail.com | LinkedIn | GitHub | Portfolio
-- Extracted PDF link targets:
-  - Email: `mailto:sachinsapkota457@gmail.com`
+- Extracted PDF link targets (for reference):
+  - Email: `mailto:sachinsapkota457@gmail.com` — **not applied to the site (D7); site keeps `sachinsapkota4@gmail.com`**
   - LinkedIn: `https://www.linkedin.com/in/sachin-s475/`
   - GitHub: `https://github.com/sachins602`
   - Portfolio: `https://www.sachinsapkota.com/`
@@ -137,7 +137,7 @@ Use the text below verbatim for copy. (Bullets/dashes normalized from PDF encodi
 - **R1 — Experience:** Experience section must show the 3 new roles in reverse-chronological order with exact title, company, location, start/end dates, all bullets, and relevant technology tags. Old companies (Prodigitips, E-MultiTech) must not appear anywhere on the site.
 - **R2 — Title & headline:** Use "Full Stack Developer" (no hyphen) and the resume headline "Full Stack Developer | React, Next.js, TypeScript, Node.js & Go" across Hero, About, Footer, terminal, SEO metadata and OG image.
 - **R3 — Summary/About:** About bio rewritten to reflect the new professional summary (5+ years, React/Next.js/TypeScript + Node.js/NestJS/Go, telematics/fintech/e-commerce, end-to-end data/APIs to event-driven pipelines and Kubernetes on GCP/AWS, Gemini on Vertex AI). Draft copy in T1.3.
-- **R4 — Contact details:** Email → `sachinsapkota457@gmail.com` everywhere incl. `mailto:` links, `src/env.ts` default, local `.env` `CONTACT_EMAIL`, terminal `contact` command. LinkedIn → `https://www.linkedin.com/in/sachin-s475/` everywhere. GitHub stays `https://github.com/sachins602`.
+- **R4 — Contact details:** **Email stays `sachinsapkota4@gmail.com` everywhere** (owner decision D7: do not apply the resume's new email to the site, `src/env.ts`, `.env` or terminal). LinkedIn → `https://www.linkedin.com/in/sachin-s475/` everywhere. GitHub stays `https://github.com/sachins602`.
 - **R5 — Location:** Replace "Ontario, Canada" / "from Ontario" with `Brampton, ON, Canada` (About) / `Brampton, Ontario` (hero tagline) — or "Brampton, ON" to match the resume header exactly.
 - **R6 — Skills:** All skills surfaces (grid, network/constellation, terminal, unused cube) reflect the resume's **7 skill groups** (Languages, Frontend, Backend & APIs, AI & LLM, Databases & Caching, Cloud & DevOps, Testing & Observability); ideally from one shared data source so they can't drift (see T2.1–T2.5).
 - **R7 — Resume file:** `public/resume.pdf` replaced with the new resume; the "Download Resume" button serves the new 1-page PDF.
@@ -171,12 +171,12 @@ Locked in with the owner on Dec 17, 2026:
 | D4 | Phone number | **Keep phone off the site** | Do not add `(647) 724-2499` to About, Contact, Footer, terminal or metadata. (R12) |
 | D5 | Availability status | **"Currently employed"** | Update router default/fallback, admin settings initial value, and stored SQLite row. (R13, T4.2) |
 | D6 | Portfolio domain | **`https://www.sachinsapkota.com`** | Update `layout.tsx` `openGraph.url`, `sitemap.ts` and `public/robots.txt`; remove `sachinsapkota.dev`. (R8, T3.3) |
+| D7 | Contact email | **Keep site email `sachinsapkota4@gmail.com`** | No email changes anywhere on the site, env files, or terminal; do not apply the resume's `sachinsapkota457@gmail.com` to the site. (R4, T1.5 cancelled) |
 
 ### Fixed facts from the resume (no decision needed)
 
 - GitHub profile URL is unchanged: `https://github.com/sachins602`.
 - LinkedIn URL changes to `https://www.linkedin.com/in/sachin-s475/`.
-- Email changes to `sachinsapkota457@gmail.com`.
 - The new resume has no Selected Projects section; refreshing fallback projects is based on auditing the live GitHub repos in T4.1.
 
 ---
@@ -197,7 +197,7 @@ Locked in with the owner on Dec 17, 2026:
 ### About contact info rows
 
 - Location: `Brampton, ON, Canada`
-- Email: `sachinsapkota457@gmail.com` (`mailto:sachinsapkota457@gmail.com`)
+- Email: `sachinsapkota4@gmail.com` (`mailto:sachinsapkota4@gmail.com`) — unchanged per D7
 - GitHub: `github.com/sachins602`
 - LinkedIn: `LinkedIn Profile` → `https://www.linkedin.com/in/sachin-s475/`
 
@@ -225,23 +225,23 @@ Bullets: copy verbatim from Section 2.4 (6 + 5 + 5 bullets). Note `ExperienceCar
 
 | Task | Title | Phase | Status |
 |---|---|---|---|
-| T1.1 | Replace experience data | 1 — Core content | ☐ |
-| T1.2 | Update hero copy | 1 — Core content | ☐ |
-| T1.3 | Rewrite About bio + contact details | 1 — Core content | ☐ |
-| T1.4 | Update Contact section + Footer | 1 — Core content | ☐ |
-| T1.5 | Update contact email in env | 1 — Core content | ☐ |
-| T1.6 | Replace `public/resume.pdf` | 1 — Core content | ☐ |
+| T1.1 | Replace experience data | 1 — Core content | ☑ |
+| T1.2 | Update hero copy | 1 — Core content | ☑ |
+| T1.3 | Rewrite About bio + contact details | 1 — Core content | ☑ |
+| T1.4 | Update Contact section + Footer | 1 — Core content | ☑ |
+| T1.5 | Cancelled — keep site email `sachinsapkota4@gmail.com` | 1 — Core content | ☑ |
+| T1.6 | Replace `public/resume.pdf` | 1 — Core content | ☑ |
 | T2.1 | Rebuild skills data model (`tech-stack.ts`) | 2 — Skills & terminal | ☐ |
 | T2.2 | Update Skills grid (single source) | 2 — Skills & terminal | ☐ |
 | T2.3 | Update Tech constellation layout for categories | 2 — Skills & terminal | ☐ |
 | T2.4 | Update terminal commands + date formatting | 2 — Skills & terminal | ☐ |
 | T2.5 | Update/remove unused `tech-cube.tsx` | 2 — Skills & terminal | ☐ |
-| T3.1 | Update `layout.tsx` metadata | 3 — SEO & links | ☐ |
-| T3.2 | Update `opengraph-image.tsx` | 3 — SEO & links | ☐ |
-| T3.3 | Update domain in sitemap + robots.txt | 3 — SEO & links | ☐ |
-| T3.4 | Final stale-link sweep | 3 — SEO & links | ☐ |
+| T3.1 | Update `layout.tsx` metadata | 3 — SEO & links | ☑ |
+| T3.2 | Update `opengraph-image.tsx` | 3 — SEO & links | ☑ |
+| T3.3 | Update domain in sitemap + robots.txt | 3 — SEO & links | ☑ |
+| T3.4 | Final stale-link sweep | 3 — SEO & links | ◐ Partial — only terminal `commands.ts` left (T2.4) |
 | T4.1 | Refresh fallback projects | 4 — Additional updates | ☐ |
-| T4.2 | Set availability to "Currently employed" | 4 — Additional updates | ☐ |
+| T4.2 | Set availability to "Currently employed" | 4 — Additional updates | ☑ |
 | T4.3 | README + unused-component cleanup (optional) | 4 — Additional updates | ☐ |
 | T5.1 | Run typecheck | 5 — Verification | ☐ |
 | T5.2 | Run Biome check | 5 — Verification | ☐ |
@@ -277,26 +277,22 @@ Bullets: copy verbatim from Section 2.4 (6 + 5 + 5 bullets). Note `ExperienceCar
 **Do:**
 - Replace the 3 bio paragraphs with the draft in Section 5 (or approved equivalent).
 - Location row → `Brampton, ON, Canada`.
-- Email link + text → `sachinsapkota457@gmail.com`.
+- Email link + text **stays `sachinsapkota4@gmail.com`** (D7).
 - LinkedIn link → `https://www.linkedin.com/in/sachin-s475/`.
 - Keep GitHub `https://github.com/sachins602`.
-**Done when:** About shows new bio and contact rows; all links point to new targets; no "Ontario, Canada" generic / old email / old LinkedIn.
+**Done when:** About shows new bio and contact rows; LinkedIn/GitHub point to new/correct targets; email remains `sachinsapkota4@gmail.com`; location updated; no "Ontario, Canada" generic / old LinkedIn.
 
 #### T1.4 — Update Contact section + Footer
 **Files:** `src/app/_components/sections/contact.tsx`, `src/app/_components/footer.tsx`
 **Do:**
-- Contact: email card `mailto:` + displayed text → `sachinsapkota457@gmail.com`; LinkedIn href → `https://www.linkedin.com/in/sachin-s475/`; keep GitHub/Resume link.
-- Footer: brand tagline → `Full Stack Developer building scalable web applications.`; email `mailto:` → new email; LinkedIn href → new LinkedIn.
+- Contact: email card stays `sachinsapkota4@gmail.com` (D7); LinkedIn href → `https://www.linkedin.com/in/sachin-s475/`; keep GitHub/Resume link.
+- Footer: brand tagline → `Full Stack Developer building scalable web applications.`; email `mailto:` stays `sachinsapkota4@gmail.com`; LinkedIn href → new LinkedIn.
 - Do **not** add the phone number (D4).
-**Done when:** No old email/LinkedIn strings remain in either file; links open correct destinations.
+**Done when:** Old LinkedIn strings are gone from both files; email stays `sachinsapkota4@gmail.com`; links open correct destinations.
 
-#### T1.5 — Update contact email in env
-**Files:** `src/env.ts` (default), local `.env` (not committed)
-**Do:**
-- `src/env.ts`: `CONTACT_EMAIL: z.email().default("sachinsapkota457@gmail.com")`.
-- Local `.env`: set `CONTACT_EMAIL` to the new address (keep Resend key as-is).
-- **Production note:** update `CONTACT_EMAIL` in hosting env vars (e.g., Vercel) before/at deploy; without it the live form keeps emailing the old address.
-**Done when:** `bun run typecheck` passes; a test submission logs/sends to new address (or at least no old email exists in tracked files).
+#### T1.5 — Cancelled: contact email stays `sachinsapkota4@gmail.com`
+**Decision:** D7 — keep the existing site email. No changes to `src/env.ts`, `.env`, hosting env vars, About, Contact, Footer or terminal `contact`. The contact form keeps delivering to the existing address.
+**Done when:** No email changes made; `grep -r sachinsapkota457 src public/*.txt` returns nothing.
 
 #### T1.6 — Replace `public/resume.pdf`
 **File:** `public/resume.pdf`
@@ -341,7 +337,7 @@ Bullets: copy verbatim from Section 2.4 (6 + 5 + 5 bullets). Note `ExperienceCar
 **Do:**
 - `skills` array → new resume skills (or derive from `techNodes` to avoid a third copy).
 - `whoami`: title `Full Stack Developer | React, Next.js, TypeScript, Node.js & Go`; location `Brampton, Ontario, Canada`.
-- `contact`: new email `sachinsapkota457@gmail.com`, GitHub `github.com/sachins602`, LinkedIn `linkedin.com/in/sachin-s475`, location `Brampton, ON, Canada`.
+- `contact`: email **stays `sachinsapkota4@gmail.com`** (D7), GitHub `github.com/sachins602`, LinkedIn `linkedin.com/in/sachin-s475`, location `Brampton, ON, Canada`.
 - `cat readme`: update summary to new stack/location (5+ years, React/Next/TS, Node/NestJS/Golang, GCP/AWS, Gemini/Vertex AI).
 - `experience`: format dates from `YYYY-MM` → `Jan 2026`, `null` → `Present` (e.g., shared helper with `experience-card.tsx` or small local formatter).
 **Done when:** `help`, `whoami`, `skills`, `experience`, `projects`, `contact`, `cat readme` show new data; demo autoplay still works; no old title/email/company strings.
@@ -361,7 +357,7 @@ Bullets: copy verbatim from Section 2.4 (6 + 5 + 5 bullets). Note `ExperienceCar
 - Title → `Sachin Sapkota | Full Stack Developer` (also openGraph.title, twitter.title).
 - Description → e.g. `Full Stack Developer with 5+ years of experience building web products with React, Next.js, TypeScript, Node.js, NestJS and Go across telematics, fintech and e-commerce. Based in Brampton, Ontario.`
 - Keywords → remove `Golang`-only vibe? keep both `Go`/`Golang`, add `NestJS`, `Node.js`, `React`, `Next.js`, `TypeScript`, `PostgreSQL`, `BigQuery`, `Gemini`, `Vertex AI`, `GCP`, `AWS`, `Kubernetes`; replace `Ontario, Canada` with `Brampton, Ontario`.
-- `openGraph.url` → `https://www.sachinsapkota.com` (decision D6).
+- `openGraph.url` → `https://www.sachinsapkota.com` (decision D6); add `metadataBase: new URL("https://www.sachinsapkota.com")` so the OG image resolves to the canonical domain instead of localhost.
 - Twitter description likewise.
 **Done when:** Metadata reflects new title/stack/location/domain; no `Full-Stack` hyphenation.
 
@@ -380,7 +376,7 @@ Bullets: copy verbatim from Section 2.4 (6 + 5 + 5 bullets). Note `ExperienceCar
 **Done when:** Both files use `https://www.sachinsapkota.com` consistently with `layout.tsx`; no `sachinsapkota.dev` remains in tracked files.
 
 #### T3.4 — Final stale-link sweep
-**Do:** grep `src/` + `public/` for `sachinsapkota.dev`, `97b467107`, `sachin-sapkota`, `sachinsapkota4`, `Full-Stack`, `Prodigitips`, `E-MultiTech` (excluding `public/resume.pdf` binary you already replaced).
+**Do:** grep `src/` + `public/*.txt` for `sachinsapkota.dev`, `97b467107`, `sachin-sapkota`, `Full-Stack`, `Prodigitips`, `E-MultiTech`, `sachinsapkota457` (exclude binary `public/resume.pdf`, which legitimately contains the new resume email).
 **Done when:** Zero unintended matches remain (intentional ones only, if any).
 
 ---
@@ -439,7 +435,7 @@ bun run build
 - [ ] About: new bio, contact rows (location/email/LinkedIn/GitHub) links work; Skills grid ↔ Network toggle works with new categories; terminal demo runs and manual `help`, `whoami`, `skills`, `experience`, `contact`, `cat readme` output new data.
 - [ ] Experience: 3 new cards, dates/bullets/tags correct, timeline nodes aligned (desktop + mobile), animations work.
 - [ ] Projects: loads from GitHub (or fallback) and filters/search still work; force fallback rendering to confirm refreshed data shows.
-- [ ] Contact: form submits; email link is new address; LinkedIn/GitHub open right profiles; "Download Resume" downloads new 1-page PDF.
+- [ ] Contact: form submits; email link is existing `sachinsapkota4@gmail.com` (D7); LinkedIn/GitHub open right profiles; "Download Resume" downloads new 1-page PDF.
 - [ ] No phone number and no Education section anywhere on the page (per D1/D4).
 - [ ] Admin: `/admin` and `/admin/settings` show "Currently employed"; status change persists.
 - [ ] Footer: tagline, nav links, social/mail links correct.
@@ -452,14 +448,22 @@ bun run build
 # Run from repo root; review each hit manually.
 Get-ChildItem -Path src, public -Recurse -File |
   Where-Object { $_.Extension -in '.ts','.tsx','.txt','.json' } |
-  Select-String -Pattern 'Prodigitips|E-MultiTech|sachinsapkota4@gmail|97b467107|sachin-sapkota-97|Full-Stack|\.NET|MongoDB|sachinsapkota\.dev|Conestoga|647.?724'
+  Select-String -Pattern 'Prodigitips|E-MultiTech|sachinsapkota457|97b467107|sachin-sapkota-97|Full-Stack|\.NET|MongoDB|sachinsapkota\.dev|Conestoga|647.?724'
 ```
 Expected results:
-- Zero hits for old email, old LinkedIn, old companies, `sachinsapkota.dev`, `Full-Stack`, `.NET`, `MongoDB`.
+- Zero hits for `sachinsapkota457` (resume email not applied), old LinkedIn, old companies, `sachinsapkota.dev`, `Full-Stack`, `.NET`, `MongoDB`.
 - Zero hits for `Conestoga` and `647`/`724` (education and phone intentionally excluded).
-- Intentional survivors: `Drizzle ORM`, `SQLite`, `tRPC`, `Next.js`, `React`, `TypeScript`, `Tailwind CSS` in `build-info.tsx` (describes portfolio itself); old project names only if still kept in refreshed fallbacks.
+- Intentional survivors: `sachinsapkota4@gmail.com` everywhere contact email appears; `Drizzle ORM`, `SQLite`, `tRPC`, `Next.js`, `React`, `TypeScript`, `Tailwind CSS` in `build-info.tsx` (describes portfolio itself); old project names only if still kept in refreshed fallbacks.
 
 Also run `git status` and `git diff --stat` to confirm only intended files changed, and ensure `.env` is not staged.
+
+### Batch 1 verification log — Dec 17, 2026
+
+- `bun run typecheck`, `bun run check`, `bun run build` — all pass; pre-existing `metadataBase` build warning gone after adding `metadataBase` in `layout.tsx`.
+- Production server + headless Chrome rendered DOM confirmed: Geotab / Razorpay / Meesho cards with correct dates and bullets; new hero subtitle/tagline; new About bio + Brampton location; site email still `sachinsapkota4@gmail.com`; new LinkedIn; no old companies, no old domain, no old LinkedIn; no Education section or phone number.
+- `/api/trpc/settings.getAvailabilityStatus` → `"Currently employed"` (local `db.sqlite` has no stored row; code default returns new value).
+- `/opengraph-image` → 200 image/png; `/sitemap.xml` + `/robots.txt` use `www.sachinsapkota.com`; `og:image` resolves to canonical domain; `/resume.pdf` → 200 application/pdf, 1 page, contains Geotab/Razorpay/Meesho.
+- Remaining stale content: only `src/app/_components/features/terminal/commands.ts` (`whoami`, `contact`, `cat readme`, skills list) + old skills surfaces — covered by Phase 2 (T2.1–T2.4).
 
 ---
 

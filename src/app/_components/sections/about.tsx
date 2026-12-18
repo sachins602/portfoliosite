@@ -97,18 +97,16 @@ export function About() {
 				<div>
 					<div className="space-y-4 text-(--text-secondary)">
 						<p>
-							I'm a passionate Full-Stack Developer with expertise in building scalable web applications using modern
-							technologies. My primary focus is on Next.js, React, TypeScript, and Golang, creating performant and
-							user-friendly solutions.
+							I'm a Full Stack Developer with 5+ years of experience building web products in React, Next.js and TypeScript,
+							backed by Node.js, NestJS and Golang services across telematics, fintech and e-commerce.
 						</p>
 						<p>
-							With experience in both frontend and backend development, I specialize in creating seamless user experiences
-							while ensuring robust server-side architecture. I'm well-versed in cloud integrations, database design, and
-							DevOps practices.
+							I ship features end to end — from PostgreSQL and BigQuery data models and REST/gRPC APIs to event-driven
+							pipelines and Kubernetes releases on GCP and AWS.
 						</p>
 						<p>
-							Based in Ontario, Canada, I'm open to remote opportunities and ready to contribute to innovative projects that
-							push the boundaries of web development.
+							Currently, I'm adding LLM-powered features to analytics products with Gemini on Vertex AI. I'm based in Brampton,
+							Ontario and open to connecting on ambitious engineering problems.
 						</p>
 					</div>
 
@@ -116,7 +114,7 @@ export function About() {
 					<div className="mt-8 space-y-4">
 						<div className="flex items-center gap-3 text-(--text-secondary)">
 							<MapPin className="h-5 w-5 text-(--accent)" />
-							<span>Ontario, Canada</span>
+							<span>Brampton, ON, Canada</span>
 						</div>
 						<a
 							className="flex items-center gap-3 text-(--text-secondary) transition-colors hover:text-(--accent)"
@@ -138,7 +136,7 @@ export function About() {
 						</a>
 						<a
 							className="flex items-center gap-3 text-(--text-secondary) transition-colors hover:text-(--accent)"
-							href="https://www.linkedin.com/in/sachin-sapkota-97b467107/"
+							href="https://www.linkedin.com/in/sachin-s475/"
 							ref={linkedinRef}
 							rel="noopener noreferrer"
 							target="_blank"

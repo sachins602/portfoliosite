@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Sachin Sapkota - Full-Stack Developer";
+export const alt = "Sachin Sapkota - Full Stack Developer";
 export const size = {
 	width: 1200,
 	height: 630,
@@ -51,7 +51,7 @@ export default async function Image() {
 						marginTop: "0",
 					}}
 				>
-					Full-Stack Developer
+					Full Stack Developer
 				</p>
 				<p
 					style={{
@@ -60,7 +60,7 @@ export default async function Image() {
 						marginTop: "10px",
 					}}
 				>
-					Next.js, TypeScript & Golang
+					React, Next.js, TypeScript, Node.js & Go
 				</p>
 			</div>
 		</div>,

@@ -9,7 +9,7 @@ export default function SettingsPage() {
 	const { data: currentStatus } = useAvailabilityStatus();
 	const updateMutation = useUpdateAvailabilityStatus();
 
-	const [selectedStatus, setSelectedStatus] = useState<string>(currentStatus ?? "Open to opportunities");
+	const [selectedStatus, setSelectedStatus] = useState<string>(currentStatus ?? "Currently employed");
 
 	const handleUpdate = () => {
 		updateMutation.mutate(selectedStatus as "Available for hire" | "Open to opportunities" | "Currently employed", {

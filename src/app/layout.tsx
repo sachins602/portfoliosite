@@ -10,17 +10,27 @@ import { CursorTrail } from "./_components/ui/cursor-trail";
 import { ScrollProgress } from "./_components/ui/scroll-progress";
 
 export const metadata: Metadata = {
-	title: "Sachin Sapkota | Full-Stack Developer",
+	metadataBase: new URL("https://www.sachinsapkota.com"),
+	title: "Sachin Sapkota | Full Stack Developer",
 	description:
-		"Full-Stack Developer specializing in Next.js, TypeScript, and Golang. Building scalable web applications from Ontario, Canada.",
+		"Full Stack Developer with 5+ years of experience building web products with React, Next.js, TypeScript, Node.js, NestJS and Go across telematics, fintech and e-commerce. Based in Brampton, Ontario.",
 	keywords: [
-		"Full-Stack Developer",
+		"Full Stack Developer",
 		"Next.js",
-		"TypeScript",
-		"Golang",
-		"Ontario, Canada",
 		"React",
-		"Web Development",
+		"TypeScript",
+		"Node.js",
+		"NestJS",
+		"Go",
+		"Golang",
+		"PostgreSQL",
+		"BigQuery",
+		"Gemini",
+		"Vertex AI",
+		"GCP",
+		"AWS",
+		"Kubernetes",
+		"Brampton, Ontario",
 		"Software Engineer",
 	],
 	authors: [{ name: "Sachin Sapkota" }],
@@ -28,16 +38,16 @@ export const metadata: Metadata = {
 	openGraph: {
 		type: "website",
 		locale: "en_US",
-		url: "https://sachinsapkota.dev",
-		title: "Sachin Sapkota | Full-Stack Developer",
+		url: "https://www.sachinsapkota.com",
+		title: "Sachin Sapkota | Full Stack Developer",
 		description:
-			"Full-Stack Developer specializing in Next.js, TypeScript, and Golang. Building scalable web applications from Ontario, Canada.",
+			"Full Stack Developer with 5+ years of experience building web products with React, Next.js, TypeScript, Node.js, NestJS and Go across telematics, fintech and e-commerce. Based in Brampton, Ontario.",
 		siteName: "Sachin Sapkota Portfolio",
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Sachin Sapkota | Full-Stack Developer",
-		description: "Full-Stack Developer specializing in Next.js, TypeScript, and Golang.",
+		title: "Sachin Sapkota | Full Stack Developer",
+		description: "Full Stack Developer building web products with React, Next.js, TypeScript, Node.js, NestJS and Go.",
 	},
 	robots: {
 		index: true,

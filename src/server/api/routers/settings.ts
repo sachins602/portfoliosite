@@ -10,10 +10,10 @@ export const settingsRouter = createTRPCRouter({
 
 		if (result.length === 0) {
 			// Default status if not set
-			return "Open to opportunities";
+			return "Currently employed";
 		}
 
-		return result[0]?.value ?? "Open to opportunities";
+		return result[0]?.value ?? "Currently employed";
 	}),
 
 	updateAvailabilityStatus: publicProcedure

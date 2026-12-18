@@ -12,8 +12,8 @@ import { Section } from "../ui/section";
 import { TextScramble } from "../ui/text-scramble";
 
 const name = "Sachin Sapkota";
-const subtitle = "Full-Stack Developer | Next.js, TypeScript, Golang and more";
-const tagline = "Building scalable web apps from Ontario";
+const subtitle = "Full Stack Developer | React, Next.js, TypeScript, Node.js & Go";
+const tagline = "Building scalable web apps from Brampton, Ontario";
 
 function getGreeting(): string {
 	const hour = new Date().getHours();
@@ -183,7 +183,10 @@ export function Hero() {
 					</div>
 
 					{/* Name */}
-					<h1 className="mb-6 whitespace-nowrap font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl" ref={nameRef}>
+					<h1
+						className="mb-6 whitespace-nowrap font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
+						ref={nameRef}
+					>
 						{name.split("").map((char, index) => {
 							const uniqueKey = `char-${index}-${char.charCodeAt(0)}`;
 							return (
